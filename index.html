@@ -45,7 +45,8 @@
   .screen.active{display:flex}
 
   /* ---------- Home / menu ---------- */
-  .menu{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .menu{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
   .menu li{
     font-size:25px;font-weight:600;line-height:1.2;color:#fff;
     padding:11px 18px;border-radius:14px;border:3px solid transparent;
@@ -169,11 +170,15 @@ var BRIDGE_BASE_URL = "https://wally-glasses-bridge.onrender.com";
 
   /* ---------- Menu model ---------- */
   var ITEMS = [
-    { id:'urgent',  label:'Anything urgent?',              sub:'Mail, alerts, anything waiting on you' },
-    { id:'today',   label:"What's on my plate today?",     sub:'Calendar and reminders, in order' },
-    { id:'canes',   label:'Canes — latest score',          sub:'Last game or the one on now' },
-    { id:'watches', label:'Any restock or watch hits?',    sub:'Your standing watches, checked' },
-    { id:'status',  label:'Bridge status',                 sub:'Is Wally reachable from here?' }
+    { id:'urgent',     label:'Anything urgent?',   sub:'Mail, alerts, anything waiting on you' },
+    { id:'today',      label:"What's today?",      sub:'Calendar and reminders, in order' },
+    { id:'deliveries', label:'Any deliveries?',    sub:'Packages on the way or at the door' },
+    { id:'canes',      label:'Canes?',             sub:'Last game or the one on now' },
+    { id:'printers',   label:'Printer status',     sub:"What's printing, and how far along" },
+    { id:'watches',    label:'Any watch hits?',    sub:'Your standing watches, checked' },
+    { id:'deals',      label:'Any deals?',         sub:'Price drops worth a look' },
+    { id:'payday',     label:'Payday status',      sub:'When it lands and what is planned' },
+    { id:'status',     label:'Bridge status',      sub:'Is Wally reachable from here?' }
   ];
 
   var DEMO = {
@@ -189,6 +194,18 @@ var BRIDGE_BASE_URL = "https://wally-glasses-bridge.onrender.com";
     watches:
       'DEMO MODE — your watches are not being checked from the glasses yet, so this is a sample answer. ' +
       'When the bridge is live, Wally reports only real hits: a restock at retail, a price drop on something you are tracking, or a new listing that matches — and stays silent here when there is nothing.',
+    deliveries:
+      'DEMO MODE — no live delivery feed is connected yet, so this is a sample answer. ' +
+      'When the bridge is live, this lists what is arriving today, what is out for delivery, and anything that just landed at the door.',
+    printers:
+      'DEMO MODE — the printers are not reporting to the glasses yet, so this is a sample answer. ' +
+      'When the bridge is live, this shows what each printer is running, how far along it is, and roughly how long is left.',
+    deals:
+      'DEMO MODE — no live deals feed is connected yet, so this is a sample answer. ' +
+      'When the bridge is live, this surfaces real price drops on things you are tracking — and says so plainly when there is nothing worth your money.',
+    payday:
+      'DEMO MODE — no live payday feed is connected yet, so this is a sample answer. ' +
+      'When the bridge is live, this shows when the next payday lands and where the plan for it stands.',
     status:
       'BRIDGE STATUS: DEMO MODE. BRIDGE_BASE_URL is empty, so the app is answering from built-in samples and is not talking to Muse. ' +
       'To go live, set BRIDGE_BASE_URL at the top of the script to your bridge base URL and reload. The bridge receives a POST with a prompt_id and returns the answer as JSON.'
@@ -228,6 +245,9 @@ var BRIDGE_BASE_URL = "https://wally-glasses-bridge.onrender.com";
       lis[i].classList.toggle('selected', i === selected);
       lis[i].setAttribute('aria-selected', i === selected ? 'true' : 'false');
     }
+    /* Nine rows are taller than the stage: keep the selected row in view. */
+    var el = lis[selected];
+    if (el && el.scrollIntoView){ try { el.scrollIntoView({ block:'nearest' }); } catch (e) {} }
   }
   paintMenu();
 
