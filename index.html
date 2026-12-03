@@ -172,6 +172,7 @@ var BRIDGE_BASE_URL = "https://wally-glasses-bridge.onrender.com";
   /* ---------- Menu model ---------- */
   var ITEMS = [
     { id:'urgent',     label:'Anything urgent?',   sub:'Mail, alerts, anything waiting on you' },
+    { id:'replies',    label:'Any replies?',       sub:'Messenger replies waiting on you' },
     { id:'today',      label:"What's today?",      sub:'Calendar and reminders, in order' },
     { id:'deliveries', label:'Any deliveries?',    sub:'Packages on the way or at the door' },
     { id:'canes',      label:'Canes?',             sub:'Last game or the one on now' },
@@ -186,6 +187,9 @@ var BRIDGE_BASE_URL = "https://wally-glasses-bridge.onrender.com";
     urgent:
       'DEMO MODE — the bridge is not wired to live Muse yet, so this is a sample answer, not a real check. ' +
       'When the bridge is live, Wally scans for anything urgent — direct questions, deadlines inside 24 hours, and people waiting on your reply — and puts the single most important thing here first.',
+    replies:
+      'DEMO MODE — no live replies feed is connected yet, so this is a sample answer. ' +
+      'When the bridge is live, this shows who has replied to you on Messenger — the Superion seller first — and says so plainly when nobody has.',
     today:
       'DEMO MODE — no live calendar is connected yet, so this is a sample answer. ' +
       'When the bridge is live, this screen lists your day in order: the next thing coming up, how long until it starts, and anything you flagged to prepare. Short version on the lens, full detail spoken by the phone bridge.',
